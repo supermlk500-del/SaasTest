@@ -30,7 +30,9 @@ def main():
 
     else:
         print("未找到 Allure 命令")
-        allure_result = 1
+        # Jenkins 可以通过 Allure 插件直接消费 allure-results；
+        # 没有本机 Allure CLI 时，不应该把已经通过的 pytest 判定为失败。
+        allure_result = 0
 
 
     if pytest_result != 0:

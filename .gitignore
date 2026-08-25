@@ -3,3 +3,4 @@
 __pycache__/
 allure-results/
 allure-report/
+ci/saas-ci.env
