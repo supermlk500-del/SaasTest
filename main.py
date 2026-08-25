@@ -1,11 +1,14 @@
 import sys
 import subprocess
 import pytest
+import shutil
 
-ALLURE_CMD = r"C:\Users\lhr\scoop\shims\allure.cmd"
+
+ALLURE_CMD = shutil.which("allure")
 
 
 def main():
+
     pytest_result = pytest.main([
         "-vs",
         "test_cases",
@@ -13,16 +16,22 @@ def main():
         "--clean-alluredir",
     ])
 
-    allure_result = subprocess.run([
-        "cmd",
-        "/c",
-        ALLURE_CMD,
-        "generate",
-        "allure-results",
-        "-o",
-        "allure-report",
-        "--clean",
-    ]).returncode
+
+    if ALLURE_CMD:
+
+        allure_result = subprocess.run([
+            ALLURE_CMD,
+            "generate",
+            "allure-results",
+            "-o",
+            "allure-report",
+            "--clean",
+        ]).returncode
+
+    else:
+        print("未找到 Allure 命令")
+        allure_result = 1
+
 
     if pytest_result != 0:
         return pytest_result
