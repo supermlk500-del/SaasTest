@@ -107,6 +107,16 @@ pipeline {
             }
         }
 
+        stage('检查 Allure 工具') {
+            steps {
+                sh '''
+                set -eu
+                command -v allure
+                allure --version
+                '''
+            }
+        }
+
         stage('执行自动化测试') {
             steps {
                 sh '''
@@ -121,6 +131,13 @@ pipeline {
 
     post {
         always {
+            allure([
+                includeProperties: false,
+                jdk: '',
+                properties: [],
+                reportBuildPolicy: 'ALWAYS',
+                results: [[path: 'allure-results']]
+            ])
             archiveArtifacts(
                 artifacts: 'allure-results/**,allure-report/**',
                 allowEmptyArchive: true
