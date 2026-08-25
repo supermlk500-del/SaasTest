@@ -107,16 +107,6 @@ pipeline {
             }
         }
 
-        stage('检查 Allure 工具') {
-            steps {
-                sh '''
-                set -eu
-                command -v allure
-                allure --version
-                '''
-            }
-        }
-
         stage('执行自动化测试') {
             steps {
                 sh '''
@@ -132,6 +122,7 @@ pipeline {
     post {
         always {
             allure([
+                commandline: 'allure',
                 includeProperties: false,
                 jdk: '',
                 properties: [],
