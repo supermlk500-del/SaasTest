@@ -1,0 +1,12 @@
+order_data:
+  - name: create_order_success
+    orderNoPrefix: AUTO
+    customerName: 自动化测试客户
+    orderDate: "2026-08-25 10:00:00"
+    deliveryDate: "2026-09-01 18:00:00"
+    priority: NORMAL
+    status: NEW
+    remark: 自动化测试订单
+    expect_http_code: 200
+    expect_code: 200
+    expect_msg: success

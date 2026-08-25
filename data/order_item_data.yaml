@@ -1,0 +1,14 @@
+order_item_data:
+  - name: create_order_item_success
+    productCode: AUTO-P-001
+    productName: 自动化测试产品
+    specification: 24/m2
+    color: 黑
+    quantity: 100
+    unit: kg
+    requiredWidth: 160
+    requiredWeight: 100
+    remark: 自动化测试订单明细
+    expect_http_code: 200
+    expect_code: 200
+    expect_msg: success

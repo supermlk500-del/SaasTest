@@ -1,0 +1,6 @@
+login_data:
+  - name: login_success
+    username: admin
+    password: admin123
+    expect_http_code: 200
+    expect_msg: success
