@@ -20,6 +20,10 @@ pipeline {
         PIP_DISABLE_PIP_VERSION_CHECK = '1'
     }
 
+    tools {
+        allure 'allure'
+    }
+
     options {
         skipDefaultCheckout(true)
         timestamps()
