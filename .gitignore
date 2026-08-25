@@ -1,4 +1,5 @@
-/.venv/
-/allure-report/
-/allure-results/
-/.idea/misc.xml
+.idea/
+.venv/
+__pycache__/
+allure-results/
+allure-report/
